@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Calculadora Rural</title>
+<style>body{font-family:Arial;background:#eef7ee}.container{max-width:700px;margin:30px auto;background:#fff;padding:20px;border-radius:12px}input,select,button{width:100%;padding:10px;margin-top:8px}button{background:green;color:#fff;border:none}#resultado{margin-top:20px;background:#f0fff0;padding:15px}</style>
+</head><body><div class="container"><h1>🐐 Calculadora de Lucro Rural</h1>
+<label>Animal</label><select id="animal"><option>Bode</option><option>Cabra</option><option>Ovelha</option></select>
+<label>Preço de compra (R$)</label><input type="number" id="compra">
+<label>Gastos (R$)</label><input type="number" id="gastos">
+<label>Peso esperado (kg)</label><input type="number" id="peso">
+<label>Preço do kg (R$)</label><input type="number" id="kg">
+<button onclick="calcular()">Calcular</button><div id="resultado">Preencha os dados.</div></div>
+<script>
+function calcular(){
+let compra=+compra.value||0,gastos=+gastos.value||0,peso=+peso.value||0,kg=+document.getElementById('kg').value||0;
+let venda=peso*kg,inv=compra+gastos,lucro=venda-inv;
+resultado.innerHTML=`<h2>${animal.value}</h2><p>Venda estimada: R$ ${venda.toFixed(2)}</p><p>Investimento: R$ ${inv.toFixed(2)}</p><p>Lucro: R$ ${lucro.toFixed(2)}</p><h3>${lucro>0?'✅ Vale a pena!':lucro==0?'⚠️ Empate':'❌ Prejuízo'}</h3>`;
+}
+</script></body></html>
